@@ -1,0 +1,54 @@
+[project]
+name = "personal-finance-tracker-api"
+version = "0.1.0"
+description = "Personal Finance Tracker — FastAPI backend"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy>=2.0.36,<2.1",
+  "alembic>=1.14",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "email-validator>=2.2",
+  "pwdlib[argon2]>=0.2.1",
+  "python-multipart>=0.0.18",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "httpx>=0.28",
+  "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions/*.sql"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+  "B008",   # FastAPI Depends() in defaults is idiomatic
+  "S101",   # assert is fine in tests
+  "RUF012",
+  "RUF001", # Cyrillic text in strings is intentional
+  "RUF002",
+  "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests"]
+known-third-party = ["alembic"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106", "S311", "S608"]
+"app/cli.py" = ["S105", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["migrations: tests that build their own scratch database"]
+addopts = "-q"

@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. "Ink ledger": cool paper, blue-black ink, a teal for money in and a
+ * plum for money out. Colours are CSS variables so the dark theme only swaps values.
+ */
+:root {
+  --paper: #f3f5f7;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --line: #dde2ea;
+  --ink: #1d2a44;
+  --ink-2: #4a5671;
+  --ink-3: #7a849a;
+  --accent: #2f5bd3;
+  --accent-ink: #ffffff;
+  --income: #1f8a74;
+  --income-soft: #dff2ec;
+  --expense: #b0466c;
+  --expense-soft: #f7e3ea;
+  --warn: #b7791f;
+  --warn-soft: #fbefd9;
+  --danger: #c0392b;
+  --focus: #2f5bd3;
+}
+
+.dark {
+  --paper: #10141c;
+  --surface: #171c26;
+  --surface-2: #1e2430;
+  --line: #2a3242;
+  --ink: #e6eaf2;
+  --ink-2: #b2bacb;
+  --ink-3: #7f8aa0;
+  --accent: #7c9cf5;
+  --accent-ink: #0d1424;
+  --income: #4cc3a6;
+  --income-soft: #15332d;
+  --expense: #e47ea2;
+  --expense-soft: #3a1d29;
+  --warn: #e3b25a;
+  --warn-soft: #3a2e17;
+  --danger: #f07a6c;
+  --focus: #9db4ff;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'tnum' 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 14 22 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* react-day-picker v9 base styles, adapted to the tokens. */
+.rdp-root {
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: var(--surface-2);
+  --rdp-day-height: 2.25rem;
+  --rdp-day-width: 2.25rem;
+  --rdp-day_button-height: 2.1rem;
+  --rdp-day_button-width: 2.1rem;
+  font-size: 0.875rem;
+}
+.rdp-months {
+  display: flex;
+}
+.rdp-month_caption {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  font-weight: 600;
+}
+.rdp-nav {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  display: flex;
+  gap: 0.25rem;
+  height: 2.5rem;
+  align-items: center;
+}
+.rdp-month {
+  position: relative;
+}
+.rdp-button_previous,
+.rdp-button_next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
+  color: var(--ink-2);
+}
+.rdp-button_previous:hover,
+.rdp-button_next:hover {
+  background: var(--surface-2);
+}
+.rdp-chevron {
+  fill: currentColor;
+}
+.rdp-weekday {
+  color: var(--ink-3);
+  font-weight: 500;
+  font-size: 0.75rem;
+  height: 2rem;
+}
+.rdp-day {
+  text-align: center;
+}
+.rdp-day_button {
+  width: var(--rdp-day_button-width);
+  height: var(--rdp-day_button-height);
+  border-radius: 9999px;
+}
+.rdp-day_button:hover {
+  background: var(--surface-2);
+}
+.rdp-today .rdp-day_button {
+  font-weight: 700;
+  color: var(--accent);
+}
+.rdp-selected .rdp-day_button {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.rdp-outside {
+  color: var(--ink-3);
+  opacity: 0.6;
+}
